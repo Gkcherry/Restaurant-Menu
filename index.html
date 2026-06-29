@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Poolside Kitchen</title>
+
+  <link rel="stylesheet" href="proj.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= LOGIN PAGE ================= -->
+
+  <div id="auth-page">
+
+    <div class="auth-box">
+
+      <h2>Kitchen Login</h2>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="login-section" class="auth-section active">
+
+        <input type="text" id="login-user" placeholder="Enter Username">
+
+        <input type="password" id="login-pass" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+      </div>
+
+      <div id="signup-section" class="auth-section">
+
+        <input type="text" id="signup-user" placeholder="Create Username">
+
+        <input type="password" id="signup-pass" placeholder="Create Password">
+
+        <button onclick="signup()">Sign Up</button>
+
+      </div>
+
+      <p id="message"></p>
+
+    </div>
+
+  </div>
+
+  <!-- ================= MAIN WEBSITE ================= -->
+
+  <div id="main-site" style="display:none;">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+      <h1 class="logo">The Poolside Kitchen</h1>
+
+      <nav>
+
+        <a href="#home" class="active">Home</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+      </nav>
+
+      <button onclick="logout()" id="logout-btn">
+        Logout
+      </button>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section id="home">
+
+      <div class="overlay"></div>
+
+      <div class="hero-content">
+
+        <p class="tagline">Luxury Dining Experience</p>
+
+        <h2>
+          Taste The Art Of
+          <span>Fine Cooking</span>
+        </h2>
+
+        <p class="hero-text">
+          Discover delicious handcrafted meals prepared with premium ingredients,
+          elegant presentation, and unforgettable flavors.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#menu" class="btn">Explore Menu</a>
+
+          <a href="#contact" class="btn btn-outline">
+            Book Table
+          </a>
+
+        </div>
+
+        <!-- BOOK TABLE INFO -->
+
+        <div class="booking-call">
+
+          <p>
+            Want to reserve a table?
+          </p>
+
+          <a href="tel:+919550314501" class="call-btn">
+
+            📞 Call +91 95503-14501 To Book A Table
+
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= RECIPES ================= -->
+
+    <section id="recipes" class="reveal">
+
+      <div class="section-title">
+
+        <p>Signature Specials</p>
+
+        <h2>Our Finest Recipes</h2>
+
+      </div>
+
+      <div class="recipe-container">
+
+        <div class="recipe-card stagger-item">
+
+          <img src="recipe1.jpg">
+
+          <div class="recipe-info">
+
+            <h3>Grilled Chicken</h3>
+
+            <p>Smoky grilled perfection</p>
+
+          </div>
+
+        </div>
+
+        <div class="recipe-card stagger-item">
+
+          <img src="bamboo.jpg">
+
+          <div class="recipe-info">
+
+            <h3>Bamboo Biryani</h3>
+
+            <p>Traditional bamboo aroma</p>
+
+          </div>
+
+        </div>
+
+        <div class="recipe-card stagger-item">
+
+          <img src="apricot.jpg">
+
+          <div class="recipe-info">
+
+            <h3>Apricot Delight</h3>
+
+            <p>Sweet royal dessert</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= MENU ================= -->
+
+    <section id="menu" class="reveal">
+
+      <div class="section-title">
+
+        <p>Delicious Choices</p>
+
+        <h2>Our Menu</h2>
+
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterMenu(this, 'all')">All</button>
+        <button class="filter-btn" onclick="filterMenu(this, 'signature')">Signature</button>
+        <button class="filter-btn" onclick="filterMenu(this, 'fastfood')">Fast Food</button>
+        <button class="filter-btn" onclick="filterMenu(this, 'desserts-drinks')">Desserts & Drinks</button>
+      </div>
+
+      <div class="menu-container">
+
+        <div class="menu-item stagger-item" data-category="fastfood">
+          <img src="burger.jpg">
+          <div class="menu-overlay">
+            <h3>🍔 Burger</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="fastfood">
+          <img src="recipe3.jpg">
+          <div class="menu-overlay">
+            <h3>🍕 Pizza</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="fastfood">
+          <img src="pasta.jpg">
+          <div class="menu-overlay">
+            <h3>🍝 Pasta</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="fastfood">
+          <img src="fries.jpg">
+          <div class="menu-overlay">
+            <h3>🍟 Fries</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="chic.jpg">
+          <div class="menu-overlay">
+            <h3>🍗 Chicken Biryani</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="friedrice.jpg">
+          <div class="menu-overlay">
+            <h3>🍚 Fried Rice</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="paneer.jpg">
+          <div class="menu-overlay">
+            <h3>🥘 Paneer Butter Masala</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="curry.jpg">
+          <div class="menu-overlay">
+            <h3>🍛 Chicken Curry</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="naan.jpg">
+          <div class="menu-overlay">
+            <h3>🫓 Butter Naan</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="signature">
+          <img src="roti1.jpg">
+          <div class="menu-overlay">
+            <h3>🥙 Rumali Roti</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="fastfood">
+          <img src="noodles.jpg">
+          <div class="menu-overlay">
+            <h3>🍜 Veg Noodles</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="desserts-drinks">
+          <img src="cake.jpg">
+          <div class="menu-overlay">
+            <h3>🍰 Mini-Cake</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="desserts-drinks">
+          <img src="shake.jpeg">
+          <div class="menu-overlay">
+            <h3>🧋MilkShake</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="desserts-drinks">
+          <img src="ice.jpg">
+          <div class="menu-overlay">
+            <h3>🍦Ice-Cream</h3>
+          </div>
+        </div>
+
+        <div class="menu-item stagger-item" data-category="desserts-drinks">
+          <img src="coke.jpg">
+          <div class="menu-overlay">
+            <h3>🍹 Coke</h3>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about" class="reveal">
+
+      <div class="about-box">
+
+        <div class="about-left stagger-item-left">
+
+          <p class="small-title">Who We Are</p>
+
+          <h2>Creating Memories Through Food</h2>
+
+          <p>
+            At this Kitchen, food is more than just a meal — it’s an experience
+            crafted with passion, flavor, and creativity.
+          </p>
+
+          <p>
+            From sizzling street-style favorites to rich traditional delicacies,
+            every dish is prepared using fresh ingredients and authentic recipes
+            that bring people together.
+          </p>
+
+          <p>
+            Every bite is designed to deliver comfort,
+            elegance and unforgettable taste.
+          </p>
+
+        </div>
+
+        <div class="about-right stagger-item-right">
+
+          <video autoplay muted loop width="100%">
+
+            <source src="vid.mp4" type="video/mp4">
+
+          </video>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+
+    <section id="testimonials" class="reveal">
+
+      <div class="section-title">
+
+        <p>What Customers Say</p>
+
+        <h2>Testimonials</h2>
+
+      </div>
+
+      <div class="testimonial-container">
+
+        <div class="testimonial-card stagger-item">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “Absolutely loved the ambiance and the food quality.
+            The Bamboo Biryani was outstanding!”
+          </p>
+
+          <h3>- Durga Prasad</h3>
+
+        </div>
+
+        <div class="testimonial-card stagger-item">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “Beautiful presentation, premium taste and excellent
+            customer service. Highly recommended.”
+          </p>
+
+          <h3>- Lokvarun</h3>
+
+        </div>
+
+        <div class="testimonial-card stagger-item">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “One of the best dining experiences in Hyderabad.
+            Loved the modern atmosphere.”
+          </p>
+
+          <h3>- Sairam</h3>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact" class="reveal">
+
+      <div class="contact-box">
+
+        <div class="map stagger-item-left">
+
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.461211218979!2d78.31448337522093!3d17.389640302740094!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb94e9f8cd78f3%3A0x7a90e766bfc1a4b7!2sMist%20The%20Poolside%20Kitchen!5e0!3m2!1sen!2sin!4v1777783234231!5m2!1sen!2sin"
+            width="100%"
+            height="350"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+
+        </div>
+
+        <div class="contact-info stagger-item-right">
+
+          <p class="small-title">Get In Touch</p>
+
+          <h2>Contact Us</h2>
+
+          <p>📍 Hyderabad, India</p>
+          <p>📞 +91 95503-14501</p>
+          <p>📧 poolside@gmail.com</p>
+          <p>🕒 Open : 10 AM - 11 PM</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+      <div class="footer-container">
+
+        <div class="footer-box">
+
+          <h2>The Poolside Kitchen</h2>
+
+          <p>
+            Premium dining experience crafted with flavor,
+            elegance and unforgettable memories.
+          </p>
+
+        </div>
+
+        <div class="footer-box">
+
+          <h3>Opening Hours</h3>
+
+          <p>Monday - Friday : 10 AM - 11 PM</p>
+
+          <p>Saturday - Sunday : 9 AM - 12 AM</p>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        © 2026 The Poolside Kitchen | Designed with Passion
+
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+  <div id="page-transition"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+    // Performant Scrollspy & Active Navigation Link Highlighter
+    window.addEventListener("scroll", function () {
+      let sections = document.querySelectorAll("section");
+      let navLinks = document.querySelectorAll(".navbar nav a");
+      let scrollPos = window.scrollY || document.documentElement.scrollTop;
+
+      sections.forEach(section => {
+        let top = section.offsetTop - 150;
+        let bottom = top + section.offsetHeight;
+        let id = section.getAttribute("id");
+
+        if (scrollPos >= top && scrollPos < bottom) {
+          navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + id) {
+              link.classList.add("active");
+            }
+          });
+        }
+      });
+    });
+
+    // Staggered Scroll Reveal using IntersectionObserver
+    const revealOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          
+          // Trigger staggered child item reveals
+          let children = entry.target.querySelectorAll(".stagger-item");
+          children.forEach((child, index) => {
+            setTimeout(() => {
+              child.classList.add("active");
+            }, index * 100); // 100ms delay between elements
+          });
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealOptions);
+
+    document.querySelectorAll(".reveal").forEach(el => {
+      revealObserver.observe(el);
+    });
+
+
+    // Scroll to Top Button Interaction
+    const scrollTopBtn = document.getElementById("scroll-to-top");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 500) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    // Auth Switch Tabs
+    function switchAuthTab(type) {
+      const tabs = document.querySelectorAll('.auth-tab');
+      const sections = document.querySelectorAll('.auth-section');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      sections.forEach(sec => sec.classList.remove('active'));
+      document.getElementById("message").innerHTML = "";
+      
+      if (type === 'login') {
+        tabs[0].classList.add('active');
+        document.getElementById('login-section').classList.add('active');
+      } else {
+        tabs[1].classList.add('active');
+        document.getElementById('signup-section').classList.add('active');
+      }
+    }
+
+    // Category Filter Functionality
+    function filterMenu(btn, category) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const items = document.querySelectorAll('.menu-item');
+      items.forEach(item => {
+        item.style.transition = "transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease";
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = "block";
+          setTimeout(() => {
+            item.style.transform = "scale(1)";
+            item.style.opacity = "1";
+          }, 50);
+        } else {
+          item.style.transform = "scale(0.8)";
+          item.style.opacity = "0";
+          setTimeout(() => {
+            item.style.display = "none";
+          }, 400);
+        }
+      });
+    }
+
+    // Authentication Logic (Unchanged core variables and data)
+    let savedUser = "";
+    let savedPass = "";
+
+    function signup() {
+      let user = document.getElementById("signup-user").value;
+      let pass = document.getElementById("signup-pass").value;
+
+      if (user === "" || pass === "") {
+        document.getElementById("message").innerHTML = "Please fill all fields";
+        return;
+      }
+
+      savedUser = user;
+      savedPass = pass;
+
+      document.getElementById("message").innerHTML = "Signup Successful! Now Login";
+      
+      // Auto switch tabs to Login for dynamic experience
+      setTimeout(() => {
+        switchAuthTab('login');
+        document.getElementById("login-user").value = user;
+        document.getElementById("login-pass").focus();
+      }, 1000);
+    }
+
+    function login() {
+      let loginUser = document.getElementById("login-user").value;
+      let loginPass = document.getElementById("login-pass").value;
+
+      if (loginUser === savedUser && loginPass === savedPass) {
+        document.getElementById("auth-page").style.display = "none";
+
+        let site = document.getElementById("main-site");
+        site.style.display = "block";
+        site.classList.add("site-enter");
+
+        document.getElementById("page-transition").classList.add("active");
+      } else {
+        document.getElementById("message").innerHTML = "Invalid Username or Password";
+      }
+    }
+
+    function logout() {
+      document.getElementById("main-site").style.display = "none";
+      document.getElementById("auth-page").style.display = "flex";
+      document.getElementById("login-user").value = "";
+      document.getElementById("login-pass").value = "";
+      document.getElementById("message").innerHTML = "Logged Out Successfully";
+      
+      // Reset animations
+      document.getElementById("page-transition").classList.remove("active");
+    }
+  </script>
+</body>
+
+</html>
